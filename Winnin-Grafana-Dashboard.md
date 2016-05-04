@@ -17,6 +17,46 @@
 
 >Crontab de backup: 00 01 * * * /opt/docker-grafana-graphite/scripts/backup
 
+### AWS Policy
+
+{
+    "Version": "2012-10-17",
+    "Statement": [
+        {
+            "Sid": "Stmt1462372634000",
+            "Effect": "Allow",
+            "Action": [
+                "s3:GetObject",
+                "s3:ListBucket",
+                "s3:PutObject"
+            ],
+            "Resource": [
+                "arn:aws:s3:::winnin-bkp"
+            ]
+        },
+        {
+            "Sid": "Stmt1462372741000",
+            "Effect": "Allow",
+            "Action": [
+                "cloudwatch:DescribeAlarmHistory",
+                "cloudwatch:DescribeAlarms",
+                "cloudwatch:DescribeAlarmsForMetric",
+                "cloudwatch:DisableAlarmActions",
+                "cloudwatch:EnableAlarmActions",
+                "cloudwatch:GetMetricData",
+                "cloudwatch:GetMetricStatistics",
+                "cloudwatch:ListMetrics",
+                "cloudwatch:PutMetricAlarm",
+                "cloudwatch:PutMetricData",
+                "cloudwatch:SetAlarmState"
+            ],
+            "Resource": [
+                "*"
+            ]
+        }
+    ]
+}
+
 ### Procedimentos para restaurar um backup:
 
 >logar na máquina winnin-ec2-statsd com ssh
