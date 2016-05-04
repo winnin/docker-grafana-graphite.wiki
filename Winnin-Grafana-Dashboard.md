@@ -1,5 +1,3 @@
-## Winnin Grafana Dashboard
-
 ### Informações da máquina
 >Host: winnin-ec2-statsd (54.243.226.38)
 
